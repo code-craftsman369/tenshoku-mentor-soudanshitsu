@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>転職メンター相談室 — 砂畑さん専属 3道フラット比較</title>
+<style>
+  :root {
+    --bg: #eef1f5;
+    --panel: #ffffff;
+    --ink: #232a26;
+    --muted: #6a7480;
+    --accent: #2e5d7d;
+    --accent-soft: #d6e4ee;
+    --line: #dde2e8;
+    --ok: #2f8f4e;
+    --warn: #c98a18;
+    --bad: #c4452d;
+    --mentor-bg: #fff6f0;
+    --mentor-line: #f0c9b3;
+    --mentor-accent: #c4552d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif; line-height: 1.75; }
+  header { padding: 26px 24px 16px; text-align: center; border-bottom: 1px solid var(--line); background: var(--panel); }
+  header h1 { margin: 0; font-size: 27px; letter-spacing: .04em; }
+  header .sub { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  header .star { color: var(--accent); font-weight: 700; font-size: 13px; margin-top: 4px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 22px; display: grid; grid-template-columns: 372px 1fr; gap: 22px; }
+  @media (max-width: 920px) { .wrap { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  label { display: block; font-size: 13px; font-weight: 700; margin: 14px 0 5px; }
+  label:first-child { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--muted); font-size: 12px; }
+  input[type=text], input[type=password], select, textarea {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px;
+    font-size: 14px; font-family: inherit; background: #fbfdfe; color: var(--ink); }
+  textarea { resize: vertical; min-height: 58px; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  button { font-family: inherit; cursor: pointer; border-radius: 9px; border: none; }
+  .generate { margin-top: 18px; width: 100%; padding: 14px; font-size: 16px; font-weight: 700; background: var(--accent); color: #fff; transition: filter .15s; }
+  .generate:hover { filter: brightness(1.07); }
+  .generate:disabled { background: #aebcc4; cursor: not-allowed; }
+  .keybox { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+  .toolbar button { padding: 7px 12px; font-size: 13px; background: #fff; border: 1px solid var(--line); color: var(--ink); }
+  .toolbar button:hover { background: #f1f5f8; }
+  .status { color: var(--muted); font-size: 13px; margin-left: auto; }
+  .status.err { color: var(--bad); font-weight: 700; }
+
+  .section-title { font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .08em; margin: 4px 0 8px; }
+  .plan { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 26px 30px; min-height: 240px; overflow-wrap: anywhere; }
+  .plan:empty::before { content: "ここに砂畑さん専属の『3道（異動・転職・独立）比較の道標』が表示されます。左を埋めて「3道を比較する」を押してください。"; color: var(--muted); }
+  .mentor { background: var(--mentor-bg); border: 2px solid var(--mentor-line); border-radius: 14px; padding: 20px 24px; margin-top: 18px; }
+  .mentor .mentor-head { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; color: var(--mentor-accent); margin: 0 0 4px; }
+  .mentor-empty { color: var(--muted); font-size: 14px; }
+
+  .md h1 { font-size: 23px; border-bottom: 2px solid var(--accent-soft); padding-bottom: 6px; }
+  .md h2 { font-size: 20px; margin-top: 28px; color: #1f2a34; border-left: 5px solid var(--accent); padding-left: 10px; }
+  .md h3 { font-size: 16px; margin-top: 20px; color: #333; }
+  .md table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 13.5px; }
+  .md th, .md td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  .md th { background: var(--accent-soft); }
+  .mentor .md th { background: #f6ddcc; }
+  .md code { background: #eef1f5; padding: 1px 6px; border-radius: 5px; font-size: 90%; }
+  .md pre { background: #232a34; color: #eef1f5; padding: 14px; border-radius: 10px; overflow-x: auto; }
+  .md pre code { background: none; padding: 0; color: inherit; }
+  .md blockquote { border-left: 4px solid var(--accent-soft); margin: 12px 0; padding: 4px 14px; color: var(--muted); }
+  .md hr { border: none; border-top: 1px solid var(--line); margin: 22px 0; }
+  .md ul, .md ol { padding-left: 24px; }
+  .cursor::after { content: "▋"; color: var(--accent); animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .footnote { color: var(--muted); font-size: 12px; text-align: center; padding: 8px 0 26px; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>転職メンター相談室 🧭</h1>
+    <div class="sub">砂畑さん専属のキャリア比較アドバイザー — 異動・転職・独立、3つの道をフラットに</div>
+    <div class="star">合言葉：どれか一つが正解じゃない。迷ってていい。ビズリーチ・コトラを見た自分を責めない。</div>
+  </header>
+
+  <div class="wrap">
+    <!-- 入力フォーム -->
+    <form class="panel" id="form">
+      <label>アクセスパスワード <span class="hint">（このアプリを使うための合言葉）</span></label>
+      <input type="password" id="password" placeholder="合言葉を入力" autocomplete="off" />
+
+      <label>今回いちばん相談したいこと</label>
+      <select id="focus">
+        <option>総合的に3道を比較したい</option>
+        <option>異動希望について詳しく知りたい</option>
+        <option>他自治体・団体への転職について詳しく知りたい</option>
+        <option>独立との比較で知りたい</option>
+        <option>ビズリーチ・コトラで見た求人が気になっている</option>
+        <option>今すぐ動くべきか迷っている</option>
+        <option>今のモヤモヤを整理したい</option>
+      </select>
+
+      <label>いまの状況・悩み <span class="hint">（率直に。具体的なほど良い助言になります）</span></label>
+      <textarea id="situation" placeholder="例: 今の課の仕事にやりがいを感じにくくなってきた。ふとビズリーチを開いてしまう自分に、公務員なのにと後ろめたさもある。"></textarea>
+
+      <label>気になっている異動先・部署 <span class="hint">（任意）</span></label>
+      <textarea id="idouIdeas" placeholder="例: シティプロモーション課、DX推進、企画部門 など"></textarea>
+
+      <label>気になっている転職先・求人 <span class="hint">（ビズリーチ・コトラ等で見たものでも可、任意）</span></label>
+      <textarea id="tenshokuIdeas" placeholder="例: 他自治体のDX推進職、地方創生系のNPO、データ分析職の求人 など"></textarea>
+
+      <div class="row">
+        <div>
+          <label>独立への興味度合い</label>
+          <select id="dokuritsuLevel">
+            <option>全く無い</option>
+            <option selected>少し気になっている</option>
+            <option>「独立の道標」で本格検討中</option>
+          </select>
+        </div>
+        <div>
+          <label>動きたい時期</label>
+          <select id="horizon">
+            <option>まだ決めていない</option>
+            <option>1年以内</option>
+            <option>2〜3年以内</option>
+            <option>5年かけてじっくり</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>使用モデル</label>
+          <select id="model">
+            <option value="claude-sonnet-5">Sonnet 5（高速・推奨）</option>
+            <option value="claude-opus-5">Opus 5（最高品質）</option>
+          </select>
+        </div>
+        <div>
+          <label>アドバイザーのトーン</label>
+          <select id="tone">
+            <option>辛口</option>
+            <option>伴走型</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="generate" id="genBtn">3道を比較する 🧭</button>
+
+      <div class="keybox">
+        <div class="hint">
+          このアプリはAnthropic API（従量課金）で動いています。使用量には上限を設定してあります。
+        </div>
+      </div>
+    </form>
+
+    <!-- 出力 -->
+    <div>
+      <div class="toolbar">
+        <button type="button" id="copyBtn">📋 全文コピー</button>
+        <button type="button" id="saveBtn">💾 .md で保存</button>
+        <button type="button" id="clearBtn">🗑 クリア</button>
+        <span class="status" id="status"></span>
+      </div>
+
+      <div class="section-title">🧭 3道比較の道標（比較アドバイザーからの提案）</div>
+      <div id="plan" class="plan md"></div>
+
+      <div class="mentor">
+        <div class="mentor-head">🔥 辛口フラット判定人のセカンドオピニオン</div>
+        <div id="mentor" class="md"><div class="mentor-empty">比較ができあがると、ここに辛口フラット判定人の点検（今すぐ動くべきか様子見でいいかの見立て・最優先アクション3つ）が表示されます。</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footnote">
+    転職メンター相談室（公開版） ／ 助言はAIによるものです。最終判断・事実確認（特に服務規程や各自治体の募集要項）はご自身で行ってください。
+  </div>
+
+<script>
+const MENTOR_MARKER = "## 🔥 辛口フラット判定人のセカンドオピニオン";
+
+function escapeHtml(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function renderInline(s){
+  return s
+    .replace(/`([^`]+)`/g, (_,c)=>"<code>"+escapeHtml(c)+"</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+}
+function renderMarkdown(md){
+  const lines = md.split("\n");
+  let html = "", i = 0;
+  while (i < lines.length) {
+    let line = lines[i];
+    if (/^```/.test(line)) {
+      let code = ""; i++;
+      while (i < lines.length && !/^```/.test(lines[i])) { code += lines[i] + "\n"; i++; }
+      html += "<pre><code>" + escapeHtml(code) + "</code></pre>"; i++; continue;
+    }
+    let m = line.match(/^(#{1,6})\s+(.*)$/);
+    if (m){ const lv=m[1].length; html += `<h${lv}>`+renderInline(escapeHtml(m[2]))+`</h${lv}>`; i++; continue; }
+    if (/^---+\s*$/.test(line)){ html += "<hr>"; i++; continue; }
+    if (/^>\s?/.test(line)){
+      let q=""; while(i<lines.length && /^>\s?/.test(lines[i])){ q+=lines[i].replace(/^>\s?/,"")+" "; i++; }
+      html += "<blockquote>"+renderInline(escapeHtml(q.trim()))+"</blockquote>"; continue;
+    }
+    if (/\|/.test(line) && i+1<lines.length && /^\s*\|?[\s:|-]+\|?\s*$/.test(lines[i+1]) && /\|/.test(lines[i+1])){
+      const parseRow = r => r.replace(/^\||\|$/g,"").split("|").map(c=>c.trim());
+      const head = parseRow(line); i += 2;
+      let t = "<table><thead><tr>"+head.map(c=>"<th>"+renderInline(escapeHtml(c))+"</th>").join("")+"</tr></thead><tbody>";
+      while(i<lines.length && /\|/.test(lines[i]) && lines[i].trim()!==""){
+        const cells = parseRow(lines[i]);
+        t += "<tr>"+cells.map(c=>"<td>"+renderInline(escapeHtml(c))+"</td>").join("")+"</tr>"; i++;
+      }
+      html += t + "</tbody></table>"; continue;
+    }
+    if (/^\s*([-*・])\s+/.test(line)){
+      let items=""; while(i<lines.length && /^\s*([-*・])\s+/.test(lines[i])){ items+="<li>"+renderInline(escapeHtml(lines[i].replace(/^\s*([-*・])\s+/,"")))+"</li>"; i++; }
+      html += "<ul>"+items+"</ul>"; continue;
+    }
+    if (/^\s*\d+[.)]\s+/.test(line)){
+      let items=""; while(i<lines.length && /^\s*\d+[.)]\s+/.test(lines[i])){ items+="<li>"+renderInline(escapeHtml(lines[i].replace(/^\s*\d+[.)]\s+/,"")))+"</li>"; i++; }
+      html += "<ol>"+items+"</ol>"; continue;
+    }
+    if (line.trim()===""){ i++; continue; }
+    let para = line; i++;
+    while(i<lines.length && lines[i].trim()!=="" && !/^(#{1,6}\s|```|>|\s*[-*・]\s|\s*\d+[.)]\s|---+\s*$)/.test(lines[i]) && !/\|/.test(lines[i])){
+      para += " " + lines[i]; i++;
+    }
+    html += "<p>"+renderInline(escapeHtml(para))+"</p>";
+  }
+  return html;
+}
+
+const $ = id => document.getElementById(id);
+const planEl = $("plan"), mentorEl = $("mentor");
+const statusEl = $("status"), genBtn = $("genBtn");
+let rawText = "";
+
+$("password").value = localStorage.getItem("tenshoku_password") || "";
+$("password").addEventListener("change", e => localStorage.setItem("tenshoku_password", e.target.value));
+
+function setStatus(msg, isErr){ statusEl.textContent = msg || ""; statusEl.className = "status" + (isErr?" err":""); }
+
+function renderSplit(streaming){
+  const idx = rawText.indexOf(MENTOR_MARKER);
+  let plan, mentor;
+  if (idx === -1){ plan = rawText; mentor = ""; }
+  else { plan = rawText.slice(0, idx); mentor = rawText.slice(idx); }
+
+  planEl.innerHTML = renderMarkdown(plan);
+  if (mentor){
+    mentorEl.innerHTML = renderMarkdown(mentor.replace(MENTOR_MARKER, "").replace(/^\s*\n/, ""));
+  }
+  planEl.classList.toggle("cursor", streaming && idx === -1);
+  mentorEl.classList.toggle("cursor", streaming && idx !== -1);
+}
+
+let renderTimer = null;
+function scheduleRender(streaming){
+  if (renderTimer) return;
+  renderTimer = setTimeout(()=>{ renderTimer = null; renderSplit(streaming); }, 90);
+}
+
+$("form").addEventListener("submit", async (e)=>{
+  e.preventDefault();
+
+  rawText = "";
+  planEl.innerHTML = ""; planEl.classList.add("cursor");
+  mentorEl.innerHTML = '<div class="mentor-empty">まず3道比較を作成中です。書き終えると、ここに辛口フラット判定人の点検が表示されます…</div>';
+  mentorEl.classList.remove("cursor");
+  genBtn.disabled = true; setStatus("作成中…（ステージ1：比較アドバイザーが3道を並べています）");
+
+  const reqBody = {
+    focus: $("focus").value,
+    situation: $("situation").value,
+    idouIdeas: $("idouIdeas").value,
+    tenshokuIdeas: $("tenshokuIdeas").value,
+    dokuritsuLevel: $("dokuritsuLevel").value,
+    horizon: $("horizon").value,
+    model: $("model").value,
+    tone: $("tone").value,
+    password: $("password").value,
+  };
+
+  try {
+    const resp = await fetch("/api/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(reqBody),
+    });
+
+    if (!resp.ok && resp.headers.get("content-type")?.includes("application/json")){
+      const j = await resp.json();
+      throw new Error(j.error || "リクエストに失敗しました。");
+    }
+
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    let sawMarker = false;
+
+    while (true){
+      const { done, value } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const events = buffer.split("\n\n");
+      buffer = events.pop();
+      for (const ev of events){
+        const dataLine = ev.split("\n").find(l => l.startsWith("data:"));
+        if (!dataLine) continue;
+        const json = dataLine.slice(5).trim();
+        if (!json) continue;
+        let data;
+        try { data = JSON.parse(json); } catch(_) { continue; }
+
+        if (data.type === "error"){ throw new Error(data.message || "APIエラー"); }
+        if (data.type === "content_block_delta" && data.delta && data.delta.type === "text_delta"){
+          rawText += data.delta.text;
+          if (!sawMarker && rawText.indexOf(MENTOR_MARKER) !== -1){
+            sawMarker = true;
+            setStatus("点検中…（ステージ2：辛口フラット判定人が比較を吟味しています）");
+          }
+          scheduleRender(true);
+        }
+        if (data.type === "message_stop"){ /* 完了 */ }
+      }
+    }
+
+    renderSplit(false);
+    planEl.classList.remove("cursor"); mentorEl.classList.remove("cursor");
+    if (rawText.indexOf(MENTOR_MARKER) === -1 && rawText){
+      mentorEl.innerHTML = '<div class="mentor-empty">今回は判定人の点検が出力されませんでした。もう一度お試しください。</div>';
+    }
+    setStatus(rawText ? "完了 ✅ 3道比較ができました" : "出力が空でした。");
+  } catch (err){
+    planEl.classList.remove("cursor"); mentorEl.classList.remove("cursor");
+    setStatus("エラー: " + err.message, true);
+    if (rawText) renderSplit(false);
+  } finally {
+    genBtn.disabled = false;
+  }
+});
+
+$("copyBtn").addEventListener("click", ()=>{
+  if (!rawText) return setStatus("コピーする内容がありません。", true);
+  navigator.clipboard.writeText(rawText).then(()=>setStatus("全文をコピーしました 📋"));
+});
+$("saveBtn").addEventListener("click", ()=>{
+  if (!rawText) return setStatus("保存する内容がありません。", true);
+  const blob = new Blob([rawText], { type: "text/markdown;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "砂畑_3道比較.md";
+  a.click();
+  setStatus("保存しました 💾");
+});
+$("clearBtn").addEventListener("click", ()=>{
+  rawText = "";
+  planEl.innerHTML = ""; planEl.classList.remove("cursor");
+  mentorEl.innerHTML = '<div class="mentor-empty">比較ができあがると、ここに辛口フラット判定人の点検が表示されます。</div>';
+  setStatus("");
+});
+</script>
+</body>
+</html>
